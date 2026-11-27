@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearts BA · Estructura 3 · PRAXIS</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,800;1,900&family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0B0B;--mu:#6B6B6B;--ln:#E7E7E7;--gr:#F3F3F3;--gr2:#ECECEC;--w:#fff;--ok:#1E8E3E;
+  --chrome:linear-gradient(100deg,#8E9196 0%,#F4F5F6 28%,#A9ACB1 46%,#FFFFFF 62%,#7D8085 82%,#D9DBDE 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#DADADA;-webkit-font-smoothing:antialiased}
+img,video,svg{display:block}
+button,input{font:inherit}
+/* ---------- barra PRAXIS ---------- */
+.tool{position:fixed;inset:0 0 auto 0;height:58px;z-index:50;background:#0F1B2E;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:14px}
+.tool b{font:800 14px Montserrat;letter-spacing:.18em}
+.tool b span{font:400 13px Inter;letter-spacing:.02em;opacity:.65;margin-left:12px}
+.seg{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:4px}
+.seg button{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;padding:7px 16px;border-radius:999px;font:500 13px Inter;color:#C9D3E3}
+.seg button svg{width:15px;height:15px}
+.seg button.on{background:#fff;color:#0F1B2E}
+.stage{position:fixed;inset:58px 0 0 0;display:flex;justify-content:center;align-items:flex-start;padding:22px;overflow:hidden}
+.device{width:100%;max-width:1360px;height:100%;background:#fff;border-radius:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.4);overflow:hidden;display:flex;flex-direction:column;transition:max-width .5s cubic-bezier(.2,.8,.2,1)}
+.chrome{height:38px;flex:none;background:#F1F1F1;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #E2E2E2}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#D8D8D8}
+.chrome .url{margin-left:14px;flex:1;max-width:420px;height:24px;border-radius:7px;background:#fff;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:12px;color:#777}
+.chrome .url svg{width:12px;height:12px}
+.screen{flex:1;overflow-y:auto;overflow-x:hidden}
+.device.mob{max-width:390px;border-radius:44px;border:10px solid #111;height:min(100%,844px)}
+.device.mob .chrome{display:none}
+@media (max-width:760px){
+  .tool{height:52px;padding:0 12px}.tool b span{display:none}
+  .stage{inset:52px 0 0 0;padding:0}.device,.device.mob{max-width:none;border-radius:0;border:0;height:100%}
+  .chrome,.seg{display:none}
+}
+/* ---------- sitio ---------- */
+.site{container-type:inline-size;background:#fff}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.sec{padding:88px 0}
+.lbl{font:600 11px Inter;letter-spacing:.26em;text-transform:uppercase;color:var(--mu)}
+.h2{font:italic 900 40px/1 Inter;letter-spacing:-.035em;text-transform:uppercase;margin-top:10px}
+.h2 .cr{background:linear-gradient(100deg,#1c1d1f 0%,#8b8e93 30%,#2a2b2e 52%,#a5a8ad 74%,#3a3c3f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ps .h2 .cr{background:var(--chrome);-webkit-background-clip:text;background-clip:text}
+.sub{font-size:15px;line-height:1.65;color:var(--mu);margin-top:12px;max-width:520px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:34px}
+.head.c{flex-direction:column;align-items:center;text-align:center}
+.link{font:600 12px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:4px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 30px;font:700 12px Inter;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:#fff;border:0;cursor:pointer}
+.btn svg{width:16px;height:16px}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.w{background:#fff;color:var(--ink)}
+/* aparición */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms)}
+.js .rv.in{opacity:1;transform:none}
+/* 1 anuncio */
+.ann{background:var(--ink);color:#fff;height:36px;overflow:hidden}
+.ann-t{display:flex;flex-direction:column;animation:ann 12s infinite}
+.ann-t div{height:36px;flex:none;display:flex;align-items:center;justify-content:center;gap:10px;font:600 11px Inter;letter-spacing:.2em;text-transform:uppercase}
+.ann-t svg{width:15px;height:15px}
+@keyframes ann{0%,22%{transform:translateY(0)}25%,47%{transform:translateY(-36px)}50%,72%{transform:translateY(-72px)}75%,97%{transform:translateY(-108px)}100%{transform:translateY(-144px)}}
+/* 2 encabezado */
+.hdr{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.hdr .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px}
+.nav{display:flex;gap:26px}
+.nav a{font:600 11.5px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.logo{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--ink)}
+.logo img{height:38px;width:auto}
+.logo span{font:800 11px Inter;letter-spacing:.42em;padding-left:.42em}
+.ico{display:flex;gap:20px;justify-content:flex-end;align-items:center}
+.ico svg{width:21px;height:21px}
+.ico .cart{position:relative}
+.ico .cart i{position:absolute;top:-6px;right:-8px;background:var(--ink);color:#fff;font:700 9px Inter;font-style:normal;width:16px;height:16px;border-radius:50%;display:grid;place-items:center}
+.burger{display:none}
+/* 3 banner */
+.hero{position:relative;background:#FAFAFA;overflow:hidden}
+.hero img{width:100%;aspect-ratio:1780/760;object-fit:cover;object-position:center 40%}
+.hero-t{position:absolute;left:0;right:0;bottom:64px}
+.hero-t .lbl{color:var(--ink)}
+.hero h1{font:italic 900 96px/.86 Inter;letter-spacing:-.05em;margin:14px 0 16px}
+.hero p{font-size:16px;line-height:1.55;color:#333;max-width:360px;margin-bottom:26px}
+.hero .bts{display:flex;gap:12px}
+/* 4 beneficios */
+.bens{border-bottom:1px solid var(--ln)}
+.ben-g{display:grid;grid-template-columns:repeat(4,1fr)}
+.ben{display:flex;align-items:center;gap:14px;padding:26px 22px;border-left:1px solid var(--ln)}
+.ben:first-child{border-left:0;padding-left:0}
+.ben svg{width:30px;height:30px;flex:none;stroke-width:1.3}
+.ben b{display:block;font:700 13px Inter;letter-spacing:.02em}
+.ben small{display:block;font-size:12.5px;color:var(--mu);margin-top:3px}
+/* 5 categorías (tarjetas grises estilo referencia) */
+.cat-g{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cat{position:relative;background:var(--gr);aspect-ratio:1/1.08;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);overflow:hidden}
+.cat img{width:78%;height:78%;object-fit:contain;mix-blend-mode:multiply}
+.cat span{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#fff;padding:7px 14px;font:600 10.5px Inter;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+/* tarjetas de producto */
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 18px}
+.card{text-decoration:none;color:var(--ink);display:block}
+.card .ph{position:relative;background:var(--gr);aspect-ratio:1/1;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.tag{position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;font:700 10px Inter;letter-spacing:.12em;padding:6px 9px}
+.tag.w{background:#fff;color:var(--ink)}
+.card h3{font:600 12.5px Inter;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 7px}
+.pr{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.pr s{font-size:12.5px;color:#9A9A9A}
+.pr b{font:700 15px Inter}
+.tr{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--ink);color:#fff;font:600 11.5px Inter;padding:5px 9px}
+.tr i{font-style:normal;font-weight:400;opacity:.75}
+.cu{display:block;font-size:11.5px;color:var(--mu);margin-top:7px}
+/* 7 problema-solución */
+.ps{background:var(--ink);color:#fff}
+.ps-g{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+.ps .lbl{color:#9EA1A6}
+.ps .h2{font-size:52px}
+.ps .sub{color:#B7B9BD;font-size:16px}
+.chk{list-style:none;margin:28px 0 34px;display:grid;gap:14px}
+.chk li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#E8E8E8}
+.chk svg{width:20px;height:20px;flex:none;margin-top:1px}
+.vid{position:relative;justify-self:center;width:100%;max-width:380px;aspect-ratio:9/16;overflow:hidden;background:#222}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);pointer-events:none}
+.vid .rec{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:7px;font:600 10px Inter;letter-spacing:.18em;color:#fff;text-transform:uppercase;background:rgba(0,0,0,.45);padding:6px 10px;backdrop-filter:blur(4px)}
+.vid .rec i{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+/* 8 testimonios (cinta que corre sola) */
+.tst{background:var(--gr);overflow:hidden}
+.score{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--mu)}
+.st{display:flex;gap:2px}.st svg{width:15px;height:15px}
+.marq{display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rw{width:330px;flex:none;background:#fff;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+.rw p{font-size:14.5px;line-height:1.55}
+.rw .tg{font:600 10.5px Inter;letter-spacing:.06em;color:var(--mu)}
+.rw .who{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:6px;border-top:1px solid var(--ln)}
+.rw .who i{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 13px Inter;font-style:normal}
+.rw .who b{font-size:13px;display:block}
+.rw .who small{font-size:11.5px;color:var(--mu)}
+.rw .vf{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:11px;color:var(--ok);font-weight:600}
+.rw .vf svg{width:14px;height:14px}
+/* 10 imagen + texto x2 (estructura 3) */
+.it{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:80px}
+.it+.it{margin-top:96px}
+.it.r .it-m{order:2}
+.it-m{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--gr)}
+.it-m video,.it-m img{width:100%;height:100%;object-fit:cover}
+.it-x .h2{font-size:46px}
+.it-x .sub{font-size:16px}
+.it-x .row{display:flex;gap:28px;margin:30px 0 34px}
+.it-x .row div{border-top:1px solid var(--ink);padding-top:12px;flex:1}
+.it-x .row b{font:italic 900 26px Inter;letter-spacing:-.03em;display:block}
+.it-x .row small{font-size:12.5px;color:var(--mu)}
+/* 11 FAQ */
+.faq-g{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+.faq-ph{aspect-ratio:4/5;overflow:hidden}
+.faq-ph img{width:100%;height:100%;object-fit:cover}
+.fq{border-bottom:1px solid var(--ln)}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font:600 15.5px Inter}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary svg{width:18px;height:18px;flex:none;transition:transform .3s}
+.fq[open] summary svg{transform:rotate(45deg)}
+.fq p{font-size:14.5px;line-height:1.65;color:var(--mu);padding:0 40px 22px 0}
+/* 12 comunidad + instagram (cierre) */
+.com{text-align:center}
+.igg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:40px}
+.igg a{position:relative;aspect-ratio:1/1;overflow:hidden;display:block}
+.igg img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.igg a::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .3s}
+.igg a:hover::after{background:rgba(0,0,0,.18)}
+.igg svg{position:absolute;top:9px;right:9px;width:17px;height:17px;color:#fff;z-index:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.com .bts{display:flex;gap:12px;justify-content:center;margin-top:34px}
+/* pie */
+.ft{border-top:1px solid var(--ln);padding:64px 0 30px}
+.ft-g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.ft h4{font:600 11px Inter;letter-spacing:.24em;text-transform:uppercase;margin-bottom:16px}
+.ft a,.ft li{display:block;font-size:13px;color:var(--mu);text-decoration:none;line-height:2.1;list-style:none}
+.nl{display:flex;border-bottom:1px solid var(--ink);margin-top:14px;max-width:340px}
+.nl input{flex:1;border:0;outline:0;font-size:16px;padding:10px 0;background:transparent}
+.nl button{all:unset;cursor:pointer;padding:0 4px}
+.nl svg{width:18px;height:18px}
+.soc{display:flex;gap:16px;margin-top:22px}.soc svg{width:20px;height:20px}
+.pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pay span{font:600 10px Inter;letter-spacing:.08em;border:1px solid var(--ln);padding:6px 9px;color:#444}
+.copy{margin-top:46px;padding-top:22px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;gap:20px;font-size:11.5px;color:var(--mu)}
+/* WhatsApp flotante */
+.wsp{position:sticky;bottom:18px;margin-left:auto;margin-right:18px;width:52px;height:52px;border-radius:50%;background:#1DA851;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px -6px rgba(0,0,0,.35);z-index:30;margin-top:-70px}
+.wsp svg{width:26px;height:26px}
+
+/* ---------- celular ---------- */
+@container (max-width:760px){
+  .wrap{padding:0 18px}
+  .sec{padding:60px 0}
+  .h2{font-size:30px}
+  .head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:24px}
+  .nav,.ico .acc,.ico .srch{display:none}
+  .burger{display:block}
+  .hdr .wrap{height:64px}
+  .logo img{height:28px}.logo span{font-size:9.5px}
+  .hero img{aspect-ratio:5/4;object-position:66% 45%}
+  .ann-t div{font-size:9.5px;letter-spacing:.14em;white-space:nowrap}
+  .hero-t{position:static;padding:4px 0 34px;background:#fff}
+  .hero h1{font-size:62px}
+  .igg a:nth-child(n+10){display:none}
+  .hero p{font-size:14px;max-width:240px;margin-bottom:20px}
+  .hero .btn{height:46px;padding:0 20px}
+  .hero .btn.o{display:none}
+  .ben-g{grid-template-columns:1fr 1fr}
+  .ben{padding:18px 10px;gap:10px;border-left:0;border-top:1px solid var(--ln)}
+  .ben:nth-child(-n+2){border-top:0}
+  .ben:nth-child(odd){padding-left:0;border-right:1px solid var(--ln)}
+  .ben svg{width:24px;height:24px}
+  .ben b{font-size:12px}.ben small{font-size:11px}
+  .cat-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -18px;padding:0 18px;scrollbar-width:none}
+  .cat-g::-webkit-scrollbar{display:none}
+  .cat{flex:0 0 42%;scroll-snap-align:start}
+  .cat span{font-size:9.5px;padding:6px 10px;bottom:10px}
+  .pg{grid-template-columns:1fr 1fr;gap:26px 10px}
+  .card h3{font-size:11px;letter-spacing:.05em}
+  .pr b{font-size:13.5px}.pr s{font-size:11px}
+  .tr{font-size:10.5px;padding:4px 7px}
+  .tag{top:8px;left:8px;font-size:9px;padding:5px 7px}
+  .ps-g{grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+  .ps .h2{font-size:25px}
+  .ps .sub{font-size:13px;line-height:1.55}
+  .chk{margin:18px 0 0;gap:10px}.chk li{font-size:12px;gap:8px}.chk svg{width:16px;height:16px}
+  .ps .btn{width:100%;margin-top:20px;height:44px;padding:0 10px;font-size:10.5px;letter-spacing:.12em}
+  .vid .rec{display:none}
+  .rw{width:270px;padding:20px}
+  .it{grid-template-columns:1fr;gap:24px}
+  .it+.it{margin-top:60px}
+  .it.r .it-m{order:0}
+  .it-x .h2{font-size:30px}
+  .it-x .row{gap:16px;margin:22px 0 26px}
+  .it-x .row b{font-size:21px}
+  .it-x .btn{width:100%}
+  .faq-g{grid-template-columns:1fr;gap:24px}
+  .faq-ph{display:none}
+  .fq summary{font-size:14.5px;padding:18px 0}
+  .fq p{padding-right:0}
+  .igg{grid-template-columns:repeat(3,1fr);gap:4px;margin-top:28px}
+  .com .bts{flex-direction:column}
+  .ft-g{grid-template-columns:1fr 1fr;gap:34px 20px}
+  .ft-g>div:first-child{grid-column:1/-1}
+  .copy{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+ <symbol id="tk" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></symbol>
+ <symbol id="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.2"/><path d="m8 12.4 2.7 2.6L16.2 9.5"/></symbol>
+ <symbol id="sr" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6.2 6.6.6-5 4.5 1.5 6.6L12 17l-6 3.4 1.5-6.6-5-4.5 6.6-.6z"/></symbol>
+</svg>
+
+<div class="tool">
+ <b>HEARTS BA<span>Estructura 3 · vista previa PRAXIS</span></b>
+ <div class="seg">
+  <button class="on" data-m="pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>PC</button>
+  <button data-m="mob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>Celular</button>
+ </div>
+</div>
+
+<div class="stage">
+ <div class="device" id="device">
+  <div class="chrome"><i></i><i></i><i></i><div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>heartsba.com</div></div>
+  <div class="screen" id="screen"><div class="site">
+
+  <!-- 1 · Barra de anuncios -->
+  <div class="ann"><div class="ann-t">
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M2.5 10h19"/></svg>10% OFF pagando con transferencia</div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg>Hasta 5 cuotas sin interés</div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 6h12v10h-12zM13.5 9.5h4l3 3.2V16h-7"/><circle cx="5.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Envío gratis a todo el país desde $70.000</div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h18v11H3zM12 9v11M2 6h20v3H2zM12 6c-1.5-3-5-3.5-5-1.5S10 6 12 6zm0 0c1.5-3 5-3.5 5-1.5S14 6 12 6z"/></svg>2x1 en cinturones</div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M2.5 10h19"/></svg>10% OFF pagando con transferencia</div>
+  </div></div>
+
+  <!-- 2 · Encabezado -->
+  <header class="hdr"><div class="wrap">
+   <nav class="nav"><a href="#lentes">Lentes</a><a href="#ofertas">Joyería</a><a href="#cats">Cinturones</a><a href="#it1">Tecnología</a><a href="#faq">Ayuda</a></nav>
+   <svg class="burger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+   <a class="logo" href="#top"><img src="logo.png" alt="Hearts BA"><span>HEARTS BA</span></a>
+   <div class="ico">
+    <svg class="srch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <svg class="acc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+    <span class="cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i>0</i></span>
+   </div>
+  </div></header>
+
+  <!-- 3 · Banner principal -->
+  <section class="hero" id="top">
+   <img src="hero.jpg" alt="Brazaletes chrome Hearts BA">
+   <div class="hero-t"><div class="wrap">
+    <div class="lbl">Nueva colección</div>
+    <h1>NEW-IN</h1>
+    <p>Brazaletes, cadenas, llaveros y wallet-chains cromados. Stock limitado.</p>
+    <div class="bts"><a class="btn" href="#ofertas">Ver novedades<svg><use href="#ar"/></svg></a><a class="btn o" href="#lentes">Ver lentes</a></div>
+   </div></div>
+  </section>
+
+  <!-- 4 · Beneficios -->
+  <section class="bens"><div class="wrap"><div class="ben-g">
+   <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1.5 6h12v10h-12zM13.5 9.5h4l3 3.2V16h-7"/><circle cx="5.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><b>Despacho en 24 hs</b><small>Envíos a todo el país</small></div></div>
+   <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg><div><b>Hasta 5 cuotas</b><small>Sin interés</small></div></div>
+   <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><div><b>Paquete protegido</b><small>Llega impecable</small></div></div>
+   <div class="ben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><div><b>Devolución gratis</b><small>Tenés 7 días</small></div></div>
+  </div></div></section>
+
+  <!-- 5 · Categorías -->
+  <section class="sec" id="cats"><div class="wrap">
+   <div class="head c rv"><div class="lbl">Explorá</div><h2 class="h2">Categorías</h2></div>
+   <div class="cat-g">
+    <a class="cat rv" style="--i:0" href="#lentes"><img src="cat-lentes.jpg" alt=""><span>Lentes</span></a>
+    <a class="cat rv" style="--i:1" href="#ofertas"><img src="cat-joy.jpg" alt=""><span>Joyería</span></a>
+    <a class="cat rv" style="--i:2" href="#it2"><img src="cat-cint.jpg" alt=""><span>Cinturones</span></a>
+    <a class="cat rv" style="--i:3" href="#it1"><img src="cat-tec.jpg" alt=""><span>Tecnología</span></a>
+    <a class="cat rv" style="--i:4" href="#ofertas"><img src="cat-acc.jpg" alt=""><span>Accesorios</span></a>
+   </div>
+  </div></section>
+
+  <!-- 6 · Productos destacados -->
+  <section class="sec" id="lentes" style="padding-top:0"><div class="wrap">
+   <div class="head rv"><div><div class="lbl">Lentes de descanso</div><h2 class="h2">Los más pedidos</h2></div><a class="link" href="#lentes">Ver todos</a></div>
+   <div class="pg" id="gL"></div>
+  </div></section>
+
+  <!-- 7 · Problema-solución -->
+  <section class="sec ps" id="ps"><div class="wrap ps-g">
+   <div class="rv">
+    <div class="lbl">Lentes de descanso</div>
+    <h2 class="h2">¿Pasás horas frente a <span class="cr">la pantalla?</span></h2>
+    <p class="sub">Ojos cansados, ardor y dolor de cabeza al final del día. Nuestros lentes filtran la luz azul de la compu y del celular, y los podés usar con aumento.</p>
+    <ul class="chk">
+     <li><svg><use href="#ok"/></svg>Protección contra la luz azul</li>
+     <li><svg><use href="#ok"/></svg>Aptos para colocarles aumento</li>
+     <li><svg><use href="#ok"/></svg>Diseño chrome que combina con todo</li>
+    </ul>
+    <a class="btn w" href="#lentes">Elegí tus lentes<svg><use href="#ar"/></svg></a>
+   </div>
+   <div class="vid rv" style="--i:1"><video src="v-lentes.mp4" poster="v-lentes.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="rec"><i></i>@hearts.ba</span></div>
+  </div></section>
+
+  <!-- 8 · Testimonios -->
+  <section class="sec tst" id="tst">
+   <div class="wrap"><div class="head c rv"><div class="lbl">Ustedes</div><h2 class="h2">Lo que dicen de Hearts</h2><div class="score"><span class="st" id="gs"></span>4,9 de 5 · compras verificadas</div></div></div>
+   <div class="marq" id="mt"></div>
+  </section>
+
+  <!-- 9 · Ofertas -->
+  <section class="sec" id="ofertas"><div class="wrap">
+   <div class="head rv"><div><div class="lbl">Joyería y accesorios</div><h2 class="h2">Ofertas <span class="cr">chrome</span></h2></div><a class="link" href="#ofertas">Ver todas</a></div>
+   <div class="pg" id="gO"></div>
+  </div></section>
+
+  <!-- 10 · Imagen + texto x2 (estructura 3) -->
+  <section class="sec" style="padding-top:20px"><div class="wrap">
+   <div class="it" id="it1">
+    <div class="it-m rv"><video src="v-earbuds.mp4" poster="v-earbuds.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+    <div class="it-x rv" style="--i:1">
+     <div class="lbl">Earbuds chrome</div>
+     <h2 class="h2">El pasado era blanco. <span class="cr">El futuro es cromado.</span></h2>
+     <p class="sub">Auriculares con cable, aptos para todos los celulares. Calidad de sonido y estética en un mismo accesorio.</p>
+     <div class="row"><div><b>Todos</b><small>los celulares</small></div><div><b>50% OFF</b><small>por tiempo limitado</small></div></div>
+     <a class="btn" href="#it1">Quiero los míos<svg><use href="#ar"/></svg></a>
+    </div>
+   </div>
+   <div class="it r" id="it2">
+    <div class="it-m rv"><video src="v-cinturones.mp4" poster="v-cinturones.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+    <div class="it-x rv" style="--i:1">
+     <div class="lbl">Re-stock cinturones</div>
+     <h2 class="h2">Llevá dos, <span class="cr">pagá uno.</span></h2>
+     <p class="sub">Cuero negro y blanco con cruces de colores y hebilla chrome. Volvieron, y están en 2x1 hasta agotar stock.</p>
+     <div class="row"><div><b>2x1</b><small>en todos los cinturones</small></div><div><b>24 hs</b><small>y sale tu pedido</small></div></div>
+     <a class="btn" href="#it2">Ver cinturones<svg><use href="#ar"/></svg></a>
+    </div>
+   </div>
+  </div></section>
+
+  <!-- 11 · Preguntas frecuentes -->
+  <section class="sec" id="faq" style="background:var(--gr)"><div class="wrap faq-g">
+   <div class="faq-ph rv"><img src="ig0.jpg" alt=""></div>
+   <div class="rv" style="--i:1">
+    <div class="lbl">Ayuda</div><h2 class="h2" style="margin-bottom:18px">Preguntas frecuentes</h2>
+    <div id="fq"></div>
+   </div>
+  </div></section>
+
+  <!-- 12 · Comunidad + Instagram -->
+  <section class="sec com" id="com"><div class="wrap">
+   <div class="head c rv" style="margin-bottom:0"><div class="lbl">@hearts.ba · 45,9 mil seguidores</div><h2 class="h2">Unite a la comunidad</h2><p class="sub">Subí tu foto estileando Hearts, etiquetanos y ganá.</p></div>
+   <div class="igg" id="igg"></div>
+   <div class="bts"><a class="btn" href="#com"><svg><use href="#ig"/></svg>Seguinos en Instagram</a><a class="btn o" href="#top">Ver toda la tienda</a></div>
+  </div></section>
+
+  <!-- 13 · Pie -->
+  <footer class="ft"><div class="wrap">
+   <div class="ft-g">
+    <div><a class="logo" href="#top" style="align-items:flex-start;display:inline-flex"><img src="logo.png" alt="Hearts BA"></a>
+     <p style="font-size:13px;color:var(--mu);margin-top:18px">Novedades y descuentos en tu mail.</p>
+     <form class="nl" onsubmit="return false"><input type="email" placeholder="Tu email"><button aria-label="Enviar"><svg><use href="#ar"/></svg></button></form>
+     <div class="soc"><svg><use href="#ig"/></svg><svg><use href="#tk"/></svg></div>
+    </div>
+    <div><h4>Tienda</h4><a href="#lentes">Lentes de descanso</a><a href="#ofertas">Joyería</a><a href="#it2">Cinturones</a><a href="#it1">Tecnología</a></div>
+    <div><h4>Ayuda</h4><a href="#faq">Preguntas frecuentes</a><a href="#faq">Política de cambios</a><a href="#faq">Contacto</a></div>
+    <div><h4>Medios de pago</h4><div class="pay"><span>VISA</span><span>MASTER</span><span>AMEX</span><span>NARANJA</span><span>CABAL</span><span>TRANSFERENCIA</span></div></div>
+   </div>
+   <div class="copy"><span>© 2026 Hearts BA. Todos los derechos reservados.</span><span>Defensa de las y los consumidores · Botón de arrepentimiento</span></div>
+  </div></footer>
+  <a class="wsp" href="#top" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.3 13.3 0 0 1-5.1-4.5c-.4-.5-1.1-1.6-1.1-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg></a>
+  </div></div>
+ </div>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+const $=id=>document.getElementById(id);
+const fm=n=>'$'+n.toLocaleString('es-AR');
+// [foto, nombre, precio lista, precio, etiqueta]  · precios tomados de heartsba.com
+const L=[['p06','Chrome Classic Negros',69990,46999],['p07','Chrome Classic Transparentes',69990,49990],['p08','Chrome Thick Negros',94990,59990],['p10','Chrome Thick Esmeralda',94990,59990],
+ ['p11','Chrome Eva Negros',89000,49990],['p12','Chrome Fleur Black',89000,54990],['p14','Chrome Wave Silver',69990,34990],['p19','Chrome Wave Tiger',69990,34990]];
+const O=[['p31','Walletchain Chrome Dagas',39990,24990],['p38','Keychain Hearts',49999,15990],['p37','Cadena Chrome Triple Cross',49999,29990],['p33','Hair-pin Chrome',19990,13990,'2X1'],
+ ['p41','Cadena Chrome on Chrome',49990,24990],['p48','Brazalete Cross "Chrome"',69990,39990],['p36','Cadena Chrome R.S',49999,29990],['p55','Spinner Chrome',79990,34990]];
+const card=(p,k)=>{const off=Math.round((1-p[3]/p[2])*100),tf=Math.round(p[3]*.9);
+ return `<a class="card rv" style="--i:${k%4}" href="#lentes"><div class="ph"><img src="${p[0]}.webp" alt="${p[1]}"><span class="tag">${p[4]||off+'% OFF'}</span></div><h3>${p[1]}</h3><div class="pr"><s>${fm(p[2])}</s><b>${fm(p[3])}</b></div><span class="tr">${fm(tf)} <i>con transferencia</i></span><span class="cu">3 cuotas sin interés de ${fm(Math.round(p[3]/3))}</span></a>`};
+$('gL').innerHTML=L.map(card).join('');
+$('gO').innerHTML=O.map(card).join('');
+const star='<svg><use href="#sr"/></svg>';
+$('gs').innerHTML=star.repeat(5);
+const R=[['ig1','Tomás R.','Earbuds chrome','Llegaron en dos días a Córdoba, súper bien embalados. Suenan muy bien y la estética es otra cosa.'],
+ ['ig0','Martina L.','Chrome Classic Negros','Los uso para trabajar con la compu y se nota un montón. Les puse aumento sin problema.'],
+ ['ig5','Julián P.','Walletchain Dagas','Igual a las fotos. La cadena es pesada, de buena calidad. Ya es mi tercera compra.'],
+ ['ig2','Camila S.','Earbuds chrome','Me respondieron al toque por Instagram y el pedido salió al otro día. Divinos.'],
+ ['ig8','Lucía F.','Chrome Fleur Black','Hermosos, me los piden todas mis amigas. El paquete llegó perfecto.'],
+ ['ig6','Franco D.','Cinturón chrome','Aproveché el 2x1 y me llevé el negro y el blanco. Calidad excelente.']];
+const T=R.map(r=>`<div class="rw"><div class="st">${star.repeat(5)}</div><p>${r[3]}</p><div class="tg">Envío rápido · Igual a la foto · ${r[2]}</div><div class="who"><i>${r[1][0]}</i><div><b>${r[1]}</b><small>Compra verificada</small></div><span class="vf"><svg><use href="#ok"/></svg></span></div></div>`).join('');
+$('mt').innerHTML=T+T;
+const F=[['¿Cuánto tarda en llegar mi pedido?','Despachamos en 24 horas hábiles y te pasamos el seguimiento online. Llega a todo el país.'],
+ ['¿Los lentes sirven si uso receta?','Sí. Los lentes de descanso son aptos para colocarles aumento en tu óptica de confianza.'],
+ ['¿Tienen envío gratis?','Sí, el envío es gratis a todo el país en compras desde $70.000.'],
+ ['¿Cómo puedo pagar?','Con tarjeta de crédito en hasta 5 cuotas sin interés, débito o transferencia con 10% OFF.'],
+ ['¿Puedo devolver un producto?','Tenés hasta 7 días desde que recibís tu pedido para devolverlo sin costo. Si llega dañado, nos hacemos cargo.']];
+$('fq').innerHTML=F.map((f,i)=>`<details class="fq"${i?'':' open'}><summary>${f[0]}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg></summary><p>${f[1]}</p></details>`).join('');
+$('igg').innerHTML=[0,3,4,5,8,6,2,7,1,9,10,11].map((n,k)=>`<a class="rv" style="--i:${k%6}" href="#com"><img src="ig${n}.jpg" alt=""><svg><use href="#ig"/></svg></a>`).join('');
+// aparición
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root:null,threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),1200);
+// videos: arrancan al verse, se pausan fuera de pantalla
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()}),{threshold:.2});
+document.querySelectorAll('video').forEach(v=>vo.observe(v));
+// enlaces internos
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const el=$(a.getAttribute('href').slice(1));if(el)$('screen').scrollTo({top:el.offsetTop-90,behavior:'smooth'})});
+// PC / celular
+const dev=$('device');
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));dev.classList.toggle('mob',b.dataset.m==='mob');$('screen').scrollTop=0}));
+if(location.hash.includes('celular'))document.querySelector('[data-m=mob]').click();
+document.addEventListener('keydown',e=>{if(e.key==='m'||e.key==='M')document.querySelector('.seg button:not(.on)').click()});
+</script>
+</body>
+</html>
